@@ -28,7 +28,7 @@ jobs:
 
       - name: Update Daily Activity
         run: |
-          echo "Last updated: $(date -u)" > DAILY_ACTIVITY.md
+          echo "Last updated: $(date -u '+%Y-%m-%d %H:%M:%S UTC')" > DAILY_ACTIVITY.md
 
       - name: Commit Changes
         run: |
