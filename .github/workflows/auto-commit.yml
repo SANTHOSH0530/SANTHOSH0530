@@ -1,29 +1,46 @@
-name: Daily Auto Commit
+
+name: Daily GitHub Contribution
 
 on:
   schedule:
-    - cron: '0 0 * * *'  # Runs every day at midnight UTC (5:30 AM IST)
-  workflow_dispatch:       # Allows manual trigger too
+    # Every day at 9:00 AM IST
+    - cron: "30 3 * * *"
+
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  auto-commit:
+  daily-commit:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repo
+      - name: Checkout Repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
-      - name: Set up Git
+      - name: Configure Git
         run: |
-          git config --global user.name "Jai-0709"
-          git config --global user.email "mjaisurya10@gmail.com"
+          git config user.name "SANTHOSH0530"
+          git config user.email "santhoshkathirkk@gmail.com"
 
-      - name: Make daily commit
+      - name: Update Daily Activity
         run: |
-          echo "Last auto-commit: $(date '+%Y-%m-%d %H:%M:%S UTC')" > auto_commit.md
-          git add auto_commit.md
-          git commit -m "🤖 Daily commit - $(date '+%Y-%m-%d')"
-          git push
+          echo "Last updated: $(date -u)" > DAILY_ACTIVITY.md
+
+      - name: Commit Changes
+        run: |
+          git add DAILY_ACTIVITY.md
+
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+
+          git commit -m "Daily activity update"
+
+      - name: Push Changes
+        run: |
+          git push origin HEAD:main
