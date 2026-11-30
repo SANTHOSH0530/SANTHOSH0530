@@ -3,8 +3,8 @@ name: Daily GitHub Contribution
 
 on:
   schedule:
-    # Every day at 9:00 AM IST
-    - cron: "30 3 * * *"
+    # Every day at 3:00 PM IST
+    - cron: "30 9 * * *"
 
   workflow_dispatch:
 
