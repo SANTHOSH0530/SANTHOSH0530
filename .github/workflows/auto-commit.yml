@@ -1,15 +1,18 @@
-
 name: Daily GitHub Contribution
 
 on:
   schedule:
-    # Every day at 3:00 PM IST
+    # Every day at 3:00 PM IST (09:30 UTC)
     - cron: "30 9 * * *"
 
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: daily-main-push
+  cancel-in-progress: false
 
 jobs:
   daily-commit:
@@ -43,4 +46,5 @@ jobs:
 
       - name: Push Changes
         run: |
+          git pull --rebase origin main
           git push origin HEAD:main
