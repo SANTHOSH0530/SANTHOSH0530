@@ -36,7 +36,6 @@
 
 🚀 Building real-world projects and continuously improving my development skills.
 
-🤝 Open to collaboration on Java, Full Stack and Web Development projects.
 
 ---
 
